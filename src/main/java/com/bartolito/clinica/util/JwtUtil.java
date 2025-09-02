@@ -1,4 +1,4 @@
-package com.ejemplo.jwtlogin.util;
+package com.bartolito.clinica.util;
 
 import java.nio.charset.StandardCharsets;
 import java.security.Key;
