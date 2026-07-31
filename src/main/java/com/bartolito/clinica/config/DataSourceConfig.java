@@ -18,7 +18,6 @@ public class DataSourceConfig {
         return DataSourceBuilder.create().build();
     }
 
-
     @Bean(name = "clinicaJdbcTemplate")
     public JdbcTemplate clinicaJdbcTemplate(@Qualifier("clinicaDataSource") DataSource ds) {
         return new JdbcTemplate(ds);
@@ -32,6 +31,18 @@ public class DataSourceConfig {
 
     @Bean(name = "biJdbcTemplate")
     public JdbcTemplate biJdbcTemplate(@Qualifier("biDataSource") DataSource ds) {
+        return new JdbcTemplate(ds);
+    }
+
+    @Bean(name = "lolfarDataSource")
+    @ConfigurationProperties(prefix = "spring.datasource.lolfar")
+    public DataSource lolfarDataSource() {
+        return DataSourceBuilder.create().build();
+    }
+
+    @Bean(name = "lolfarJdbcTemplate")
+    public JdbcTemplate lolfarJdbcTemplate(
+            @Qualifier("lolfarDataSource") DataSource ds) {
         return new JdbcTemplate(ds);
     }
 }
