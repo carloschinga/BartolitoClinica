@@ -109,4 +109,58 @@ public class DiagnosticoGenericoController {
         );
         return ResponseEntity.ok(result);
     }
+
+    // =========================================
+    // GUARDAR GENERICOS DIAGNOSTICO MULTIPLE
+    // =========================================
+    @PostMapping("/guardarGenericoDiagnosticoMulti")
+    public ResponseEntity<?> guardarGenericoDiagnosticoMulti(
+            @RequestBody Map<String, Object> request
+    ) {
+
+        String diacod = request.get("diacod") != null
+                ? request.get("diacod").toString()
+                : null;
+
+        String codgenList = request.get("codgenList") != null
+                ? request.get("codgenList").toString()
+                : null;
+
+        String anotaciones = request.get("anotaciones") != null
+                ? request.get("anotaciones").toString()
+                : null;
+
+        List<Map<String, Object>> result = service.guardarGenericoDiagnosticoMulti(
+                diacod,
+                codgenList,
+                anotaciones
+        );
+
+        return ResponseEntity.ok(result);
+    }
+
+    // =========================================
+    // ELIMINAR MULTIPLES RELACIONES
+    // =========================================
+    @PostMapping("/eliminarMultiplesDiagnosticoGenerico")
+    public ResponseEntity<?> eliminarMultiplesRelacionesDiagnosticoGenerico(
+            @RequestBody Map<String, Object> request
+    ) {
+
+        String diacod = request.get("diacod") != null
+                ? request.get("diacod").toString()
+                : null;
+
+        String codgenList = request.get("codgenList") != null
+                ? request.get("codgenList").toString()
+                : null;
+
+        List<Map<String, Object>> result =
+                service.eliminarMultiplesRelacionesDiagnosticoGenerico(
+                        diacod,
+                        codgenList
+                );
+
+        return ResponseEntity.ok(result);
+    }
 }

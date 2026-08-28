@@ -67,4 +67,34 @@ public class DiagnosticoGenericoService {
     ) {
         return repository.eliminarRelacionGenericoDiagnostico(diacod, codgen);
     }
+
+    // =========================================
+    // GUARDAR GENERICOS DIAGNOSTICO MULTIPLE
+    // =========================================
+    public List<Map<String, Object>> guardarGenericoDiagnosticoMulti(
+            String diacod,
+            String codgenList,
+            String anotaciones
+    ) {
+
+        return repository.guardarGenericoDiagnosticoMulti(
+                diacod,
+                codgenList,
+                anotaciones
+        );
+    }
+
+    // =========================================
+    // ELIMINAR MULTIPLES RELACIONES
+    // =========================================
+    public List<Map<String, Object>> eliminarMultiplesRelacionesDiagnosticoGenerico(
+            String diacod,
+            String codgenList
+    ) {
+
+        return repository.eliminarMultiplesRelacionesDiagnosticoGenerico(
+                diacod,
+                codgenList
+        );
+    }
 }

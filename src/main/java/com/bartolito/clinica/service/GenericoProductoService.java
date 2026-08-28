@@ -33,6 +33,15 @@ public class GenericoProductoService {
     }
 
     // =========================================
+    // OBTENER DATOS PRODUCTO
+    // =========================================
+    public List<Map<String, Object>> obtenerProductoPorCodpro(
+            String codpro
+    ) {
+        return repository.obtenerProductoPorCodpro(codpro);
+    }
+
+    // =========================================
     // PRODUCTOS DISPONIBLES PARA GENÉRICO
     // =========================================
     public List<Map<String, Object>> listarProductosDisponiblesParaGenerico(

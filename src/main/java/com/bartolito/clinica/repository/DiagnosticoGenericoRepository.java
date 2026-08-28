@@ -70,4 +70,40 @@ public class DiagnosticoGenericoRepository {
         String sql = "EXEC sp_bart_clinica_petitorio_eliminar_relacion_generico_diagnostico ?, ?";
         return jdbcTemplate.queryForMap(sql, diacod, codgen);
     }
+
+    // =========================================
+    // GUARDAR GENERICOS DIAGNOSTICO MULTIPLE
+    // =========================================
+    public List<Map<String, Object>> guardarGenericoDiagnosticoMulti(
+            String diacod,
+            String codgenList,
+            String anotaciones
+    ) {
+
+        String sql = "EXEC sp_bart_clinica_petitorio_guardar_generico_diagnostico_multi ?, ?, ?";
+
+        return jdbcTemplate.queryForList(
+                sql,
+                diacod,
+                codgenList,
+                anotaciones
+        );
+    }
+
+    // =========================================
+    // ELIMINAR MULTIPLES RELACIONES
+    // =========================================
+    public List<Map<String, Object>> eliminarMultiplesRelacionesDiagnosticoGenerico(
+            String diacod,
+            String codgenList
+    ) {
+
+        String sql = "EXEC sp_bart_clinica_petitorio_eliminar_multiples_relaciones_diagnostico_generico ?, ?";
+
+        return jdbcTemplate.queryForList(
+                sql,
+                diacod,
+                codgenList
+        );
+    }
 }

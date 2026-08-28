@@ -8,9 +8,12 @@ com\bartolito\clinica\service\RecetaService.class
 com\bartolito\clinica\config\CorsConfig.class
 com\bartolito\clinica\service\DiagnosticoGenericoService.class
 com\bartolito\clinica\repository\GenericoProductoRepository.class
+com\bartolito\clinica\controller\MorbilidadController.class
 com\bartolito\clinica\util\SecurityConfig.class
 com\bartolito\clinica\controller\GenericoProductoController.class
 com\bartolito\clinica\util\ClinicaRequestFilter.class
+com\bartolito\clinica\service\MorbilidadService.class
 com\bartolito\clinica\repository\DiagnosticoGenericoRepository.class
+com\bartolito\clinica\repository\MorbilidadRepository.class
 com\bartolito\clinica\service\GenericoProductoService.class
 com\bartolito\clinica\ClinicaApplication.class

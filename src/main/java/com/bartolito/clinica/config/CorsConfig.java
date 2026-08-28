@@ -15,7 +15,7 @@ public class CorsConfig {
             @Override
             public void addCorsMappings(CorsRegistry registry) {
                 registry.addMapping("/**") // rutas que quieres habilitar
-                        .allowedOrigins("http://localhost:8080") // tu frontend
+                        .allowedOrigins("http://localhost:8080", "http://localhost:5173") // tu frontend
                         .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
                         .allowedHeaders("*")
                         .allowCredentials(true);

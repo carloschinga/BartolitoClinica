@@ -37,6 +37,16 @@ public class GenericoProductoRepository {
     }
 
     // =========================================
+    // OBTENER DATOS PRODUCTO
+    // =========================================
+    public List<Map<String, Object>> obtenerProductoPorCodpro(
+            String codpro
+    ) {
+        String sql = "EXEC sp_bart_clinica_obtener_producto_por_codpro ?";
+        return jdbcTemplate.queryForList(sql, codpro);
+    }
+
+    // =========================================
     // PRODUCTOS DISPONIBLES PARA GENÉRICO
     // =========================================
     public List<Map<String, Object>> listarProductosDisponiblesParaGenerico(

@@ -96,6 +96,21 @@ public class GenericoProductoController {
     }
 
     // =========================================
+    // OBTENER DATOS PRODUCTO
+    // =========================================
+    @PostMapping("/obtenerProductoPorCodpro")
+    public ResponseEntity<?> obtenerProductoPorCodpro(
+            @RequestBody Map<String, Object> request
+    ) {
+        String codpro = request.get("codpro").toString();
+
+        List<Map<String, Object>> result = service.obtenerProductoPorCodpro(
+                codpro
+        );
+        return ResponseEntity.ok(result);
+    }
+
+    // =========================================
     // GUARDAR PRODUCTOS A GENÉRICO
     // =========================================
     @PostMapping("/guardarProductosGenerico")
