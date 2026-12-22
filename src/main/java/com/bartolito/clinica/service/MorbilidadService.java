@@ -152,4 +152,12 @@ public class MorbilidadService {
                 codpro
         );
     }
+
+    // =========================================
+    // CLÍNICA - PETITORIO - ANÁLISIS DE COBERTURA
+    // =========================================
+    public List<Map<String, Object>> listarAnalisisCobertura() {
+
+        return repository.listarAnalisisCobertura();
+    }
 }

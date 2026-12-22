@@ -251,4 +251,15 @@ public class MorbilidadController {
 
         return ResponseEntity.ok(result);
     }
+
+    // =========================================
+    // CLÍNICA - PETITORIO - ANÁLISIS DE COBERTURA
+    // =========================================
+    @PostMapping("/listarAnalisisCobertura")
+    public ResponseEntity<?> listarAnalisisCobertura() {
+
+        List<Map<String, Object>> result = service.listarAnalisisCobertura();
+
+        return ResponseEntity.ok(result);
+    }
 }

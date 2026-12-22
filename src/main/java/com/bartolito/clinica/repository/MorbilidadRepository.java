@@ -190,4 +190,14 @@ public class MorbilidadRepository {
         );
     }
 
+    // =========================================
+    // CLÍNICA - PETITORIO - ANÁLISIS DE COBERTURA
+    // =========================================
+    public List<Map<String, Object>> listarAnalisisCobertura() {
+
+        String sql = "EXEC sp_bart_clinica_petitorio_listar_analisis_cobertura";
+
+        return jdbcTemplate.queryForList(sql);
+    }
+
 }
