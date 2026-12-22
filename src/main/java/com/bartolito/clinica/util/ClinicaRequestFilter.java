@@ -2,6 +2,7 @@ package com.bartolito.clinica.util;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.List;
 
 import javax.servlet.FilterChain;
 import javax.servlet.ServletException;
@@ -10,7 +11,9 @@ import javax.servlet.http.HttpServletResponse;
 
 import com.bartolito.clinica.repository.RecetaRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.stereotype.Component;
@@ -24,35 +27,57 @@ public class ClinicaRequestFilter extends OncePerRequestFilter {
     @Autowired
     private RecetaRepository conciRepository;
 
+
     @Override
     protected void doFilterInternal(HttpServletRequest request,
                                     HttpServletResponse response,
                                     FilterChain filterChain) throws ServletException, IOException {
+
+        // 1) Preflight CORS: dejar pasar sin validar token
+        if (HttpMethod.OPTIONS.matches(request.getMethod())) {
+            filterChain.doFilter(request, response);
+            return;
+        }
+
+        // 2) Sin Authorization: que Spring Security decida (permitAll o authenticated)
         final String authHeader = request.getHeader("Authorization");
-
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {
-            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED); // 401
-            response.getWriter().write("Token no proporcionado");
+            filterChain.doFilter(request, response);
             return;
         }
 
-        String token = authHeader.substring(7); // quitar "Bearer "
-        String username = jwtUtil.extractUsername(token); // extrae el usuario del token
+        String token = authHeader.substring(7);
 
-        if (username == null || !jwtUtil.validateToken(token)) {
-            response.setStatus(HttpServletResponse.SC_FORBIDDEN); // 403
-            response.getWriter().write("Token inválido o expirado");
+        // 3) Validar firma con cualquiera de las dos claves
+        if (!jwtUtil.validateToken(token)) {
+            writeError(response, HttpServletResponse.SC_UNAUTHORIZED,
+                    "invalid_token", "Token inválido o expirado");
             return;
         }
 
-        // Solo autenticamos si aún no hay autenticación en el contexto
-        if (SecurityContextHolder.getContext().getAuthentication() == null) {
-            UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(
-                    username, null, new ArrayList<>()); // roles vacíos por ahora
-            authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
-            SecurityContextHolder.getContext().setAuthentication(authToken);
+        // 4) Extraer username normalizado
+        String username = jwtUtil.extractUsername(token);
+        if (username == null) {
+            writeError(response, HttpServletResponse.SC_UNAUTHORIZED,
+                    "invalid_token", "No se pudo extraer el usuario");
+            return;
         }
+
+        // 5) Autenticar (authorities vacías por ahora; ver nota abajo)
+        List<GrantedAuthority> authorities = List.of();
+        UsernamePasswordAuthenticationToken authToken =
+                new UsernamePasswordAuthenticationToken(username, null, authorities);
+
+        SecurityContextHolder.getContext().setAuthentication(authToken);
 
         filterChain.doFilter(request, response);
+    }
+
+    private void writeError(HttpServletResponse response, int status,
+                            String code, String message) throws IOException {
+        response.setStatus(status);
+        response.setContentType("application/json");
+        response.getWriter().write(
+                String.format("{\"error\":\"%s\",\"message\":\"%s\"}", code, message));
     }
 }
