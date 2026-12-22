@@ -3,10 +3,12 @@ package com.bartolito.clinica.service;
 import com.bartolito.clinica.repository.SolicitudRepository;
 import com.bartolito.clinica.util.dto.petitorio.PetitorioSolicitudRequest;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
 import java.util.List;
 import java.util.Map;
 
+@Component
 public class SolicitudService {
     @Autowired
     private SolicitudRepository repository;

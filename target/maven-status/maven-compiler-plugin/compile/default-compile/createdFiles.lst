@@ -1,6 +1,8 @@
 com\bartolito\clinica\controller\RecetaController.class
+com\bartolito\clinica\controller\SolicitudController.class
 com\bartolito\clinica\controller\DiagnosticoGenericoController.class
 com\bartolito\clinica\config\CorsConfig$1.class
+com\bartolito\clinica\repository\SolicitudRepository.class
 com\bartolito\clinica\util\JwtUtil.class
 com\bartolito\clinica\config\DataSourceConfig.class
 com\bartolito\clinica\repository\RecetaRepository.class
@@ -9,9 +11,11 @@ com\bartolito\clinica\config\CorsConfig.class
 com\bartolito\clinica\service\DiagnosticoGenericoService.class
 com\bartolito\clinica\repository\GenericoProductoRepository.class
 com\bartolito\clinica\controller\MorbilidadController.class
+com\bartolito\clinica\service\SolicitudService.class
 com\bartolito\clinica\util\SecurityConfig.class
 com\bartolito\clinica\controller\GenericoProductoController.class
 com\bartolito\clinica\util\ClinicaRequestFilter.class
+com\bartolito\clinica\util\dto\petitorio\PetitorioSolicitudRequest.class
 com\bartolito\clinica\service\MorbilidadService.class
 com\bartolito\clinica\repository\DiagnosticoGenericoRepository.class
 com\bartolito\clinica\repository\MorbilidadRepository.class
