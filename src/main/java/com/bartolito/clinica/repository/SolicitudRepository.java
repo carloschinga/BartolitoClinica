@@ -1,5 +1,6 @@
 package com.bartolito.clinica.repository;
 
+import com.bartolito.clinica.util.dto.petitorio.PetitorioSolicitudMovimientoRequest;
 import com.bartolito.clinica.util.dto.petitorio.PetitorioSolicitudRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -61,6 +62,45 @@ public class SolicitudRepository {
                 request.getAlmacen(),
                 request.getProveedor(),
                 request.getEstado()
+        );
+    }
+
+    // =========================================
+    // LISTAR MOVIMIENTOS
+    // =========================================
+    public List<Map<String, Object>> listar(PetitorioSolicitudMovimientoRequest request) {
+
+        String sql = "EXEC sp_bart_petitorio_solicitud_movimiento_listar ?, ?, ?, ?, ?";
+
+        return jdbcTemplate.queryForList(
+                sql,
+                request.getCodpro(),
+                request.getProceso_id(),
+                request.getSolicitud_id(),
+                request.getCodalm_origen(),
+                request.getEstado()
+        );
+    }
+
+    // =========================================
+    // GUARDAR / ACTUALIZAR MOVIMIENTO
+    // =========================================
+    public List<Map<String, Object>> saveOrUpdate(PetitorioSolicitudMovimientoRequest request) {
+
+        String sql = "EXEC sp_bart_petitorio_solicitud_movimiento_saveOrUpdate ?, ?, ?, ?, ?, ?, ?, ?, ?, ?";
+
+        return jdbcTemplate.queryForList(
+                sql,
+                request.getMovimiento_id(),
+                request.getProceso_id(),
+                request.getSolicitud_id(),
+                request.getCodpro(),
+                request.getCodalm_origen(),
+                request.getCodalm_destino(),
+                request.getCantidad(),
+                request.getFecha(),
+                request.getUsuario(),
+                request.getEstado() != null ? request.getEstado() : true
         );
     }
 }
