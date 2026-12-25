@@ -1,6 +1,7 @@
 package com.bartolito.clinica.service;
 
 import com.bartolito.clinica.repository.SolicitudRepository;
+import com.bartolito.clinica.util.dto.petitorio.PetitorioSolicitudMovimientoRequest;
 import com.bartolito.clinica.util.dto.petitorio.PetitorioSolicitudRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -32,5 +33,19 @@ public class SolicitudService {
     // =========================================
     public List<Map<String, Object>> listar(PetitorioSolicitudRequest request) {
         return repository.listar(request);
+    }
+
+    // =========================================
+    // LISTAR MOVIMIENTOS
+    // =========================================
+    public List<Map<String, Object>> listar(PetitorioSolicitudMovimientoRequest request) {
+        return repository.listar(request);
+    }
+
+    // =========================================
+    // GUARDAR / ACTUALIZAR MOVIMIENTO
+    // =========================================
+    public List<Map<String, Object>> saveOrUpdate(PetitorioSolicitudMovimientoRequest request) {
+        return repository.saveOrUpdate(request);
     }
 }
